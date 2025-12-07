@@ -1,0 +1,701 @@
+{
+	"info": {
+		"_postman_id": "vv-app-apis-2024",
+		"name": "Vigilant Voyage APIs",
+		"description": "Complete API collection for Vigilant Voyage App",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "🔐 Authentication",
+			"item": [
+				{
+					"name": "User Signup",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"full_name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"phone_number\": \"+1234567890\",\n  \"date_of_birth\": \"1990-01-15\",\n  \"role\": \"user\",\n  \"is_active\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/signup",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "signup"]
+						}
+					}
+				},
+				{
+					"name": "User Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Request OTP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/request-otp",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "request-otp"]
+						}
+					}
+				},
+				{
+					"name": "Verify OTP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"otp\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/verify-otp",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "verify-otp"]
+						}
+					}
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"new_password\": \"newpassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/reset-password",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "reset-password"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "👤 User Management",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/allusers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "allusers"]
+						}
+					}
+				},
+				{
+					"name": "Get User Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/user/:sno",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "user", ":sno"],
+							"variable": [
+								{
+									"key": "sno",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sno\": 1,\n  \"full_name\": \"John Smith\",\n  \"email\": \"johnsmith@example.com\",\n  \"phone_number\": \"+0987654321\",\n  \"date_of_birth\": \"1990-01-15\",\n  \"role\": \"user\",\n  \"is_active\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/update-user",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "update-user"]
+						}
+					}
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/user/:sno",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "user", ":sno"],
+							"variable": [
+								{
+									"key": "sno",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "📞 Emergency Contacts",
+			"item": [
+				{
+					"name": "Save Emergency Contact",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sno\": 1,\n  \"savedcontactname\": \"Jane Doe\",\n  \"phone_number\": \"+1234567890\",\n  \"email\": \"jane@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/emergency-contact/save",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "emergency-contact", "save"]
+						}
+					}
+				},
+				{
+					"name": "Get User Emergency Contacts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/emergency-contact/user/:sno",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "emergency-contact", "user", ":sno"],
+							"variable": [
+								{
+									"key": "sno",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Emergency Contacts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/emergency-contact/all",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "emergency-contact", "all"]
+						}
+					}
+				},
+				{
+					"name": "Delete Emergency Contact",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/emergency-contact/delete/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "emergency-contact", "delete", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🚨 Emergency Alerts",
+			"item": [
+				{
+					"name": "Send Emergency Alert",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sno\": 1,\n  \"alert_type\": \"Medical Emergency\",\n  \"message\": \"I need immediate medical assistance. Please help!\",\n  \"location\": \"123 Main Street, City, State\",\n  \"latitude\": 40.7128,\n  \"longitude\": -74.0060\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/emergency-alert/send",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "emergency-alert", "send"]
+						}
+					}
+				},
+				{
+					"name": "Get Alert History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/emergency-alert/history/:sno",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "emergency-alert", "history", ":sno"],
+							"variable": [
+								{
+									"key": "sno",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Emergency Alerts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/emergency-alert/all",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "emergency-alert", "all"]
+						}
+					}
+				},
+				{
+					"name": "Get Alert Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/emergency-alert/stats/:sno",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "emergency-alert", "stats", ":sno"],
+							"variable": [
+								{
+									"key": "sno",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Emergency Alert",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/emergency-alert/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "emergency-alert", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🎥 Media/Videos",
+			"item": [
+				{
+					"name": "Upload Video",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "sno",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "media",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/media/upload",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "media", "upload"]
+						}
+					}
+				},
+				{
+					"name": "Get User Videos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/media/user/:sno",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "media", "user", ":sno"],
+							"variable": [
+								{
+									"key": "sno",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Videos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/media/all",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "media", "all"]
+						}
+					}
+				},
+				{
+					"name": "Get Video Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/media/stats/:sno",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "media", "stats", ":sno"],
+							"variable": [
+								{
+									"key": "sno",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Video",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/media/delete/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "media", "delete", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "⚠️ Warnings",
+			"item": [
+				{
+					"name": "Create Warning",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sno\": 1,\n  \"alert_type\": \"Emergency Alert\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/warnings",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "warnings"]
+						}
+					}
+				},
+				{
+					"name": "Get User Warnings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/warnings/user/:sno",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "warnings", "user", ":sno"],
+							"variable": [
+								{
+									"key": "sno",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Warnings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/warnings",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "warnings"]
+						}
+					}
+				},
+				{
+					"name": "Delete Warning",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/warnings/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "warnings", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "💬 Feedback",
+			"item": [
+				{
+					"name": "Submit Feedback",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sno\": 1,\n  \"name\": \"John Doe\",\n  \"email\": \"johndoe@example.com\",\n  \"feedback\": \"Great service! Really enjoyed the experience.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/feedback",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "feedback"]
+						}
+					}
+				},
+				{
+					"name": "Get All Feedbacks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/allfeedback",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "allfeedback"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "💭 Chat Support",
+			"item": [
+				{
+					"name": "Send Chat Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sender_sno\": 5,\n  \"message\": \"Hi team, I need help with my alert settings.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/chat/send",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"chat",
+								"send"
+							]
+						}
+					}
+				},
+				{
+					"name": "Admin Reply To User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sender_sno\": 1,\n  \"user_sno\": 5,\n  \"message\": \"Hello! I can help with your alert settings.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/chat/send",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"chat",
+								"send"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Chat Messages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/chat/messages/:sno",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"chat",
+								"messages",
+								":sno"
+							],
+							"variable": [
+								{
+									"key": "sno",
+									"value": "5"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Chat Threads (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/chat/threads",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"chat",
+								"threads"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "📊 Dashboard & Analytics",
+			"item": [
+				{
+					"name": "Dashboard Overview",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/dashboard/overview",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "dashboard", "overview"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3090",
+			"type": "string"
+		}
+	]
+}
+
